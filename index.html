@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marianto Emeralds</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta name="facebook-domain-verification" content="3c6qjigzcl4c5o63ucf6qr7avkta5i" />
+<meta name="description" content="María Antonia Emeralds: joyas con esmeralda colombiana desde Popayán, para cada capítulo de tu historia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Montserrat:wght@300;400;500&family=Pinyon+Script&display=swap">
+<style>
+/* Layout: banda esmeralda (nav + hero) → crema (colección) → split arena (historia) → banda esmeralda (momentos) → beneficios → pie esmeralda */
+:root{
+  --esm:#123F33; --esm-deep:#0C2C23; --esm-line:rgba(216,195,160,.28);
+  --crema:#F5F2EC; --arena:#D8C3A0; --arena-soft:#ECE3D4; --oro:#C8A45C;
+  --tinta:#1D2320; --tinta-suave:#5B5F58;
+  --f-display:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
+  --f-sans:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --f-script:"Pinyon Script","Snell Roundhand",cursive;
+  --gut-l:max(16px, env(safe-area-inset-left,0px));
+  --gut-r:max(16px, env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--crema);color:var(--tinta);font-family:var(--f-sans);font-weight:400;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--esm-deep)}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+.eyebrow{font-family:var(--f-sans);font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--oro);display:flex;align-items:center;gap:14px}
+.eyebrow::before,.eyebrow.both::after{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
+.h-display{font-family:var(--f-display);font-weight:400;text-transform:uppercase;letter-spacing:.04em;line-height:1.08;text-wrap:balance;margin:0}
+.btn{display:inline-flex;align-items:center;gap:14px;font-family:var(--f-sans);font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;padding:16px 26px;border:1px solid currentColor;background:transparent;cursor:pointer;transition:background .3s,color .3s}
+.btn svg{width:16px;height:10px;transition:transform .3s}
+.btn:hover svg{transform:translateX(4px)}
+.btn-light{color:var(--crema)}
+.btn-light:hover{background:var(--crema);color:var(--esm)}
+.btn-solid{background:var(--esm);color:var(--crema);border-color:var(--esm)}
+.btn-solid:hover{background:var(--esm-deep)}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+
+/* NAV */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--esm-deep);color:var(--crema);border-bottom:1px solid var(--esm-line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;line-height:1}
+.logo .sym{height:44px;width:auto}
+.logo .word{height:30px;width:auto}
+.logo-foot img{width:220px;height:auto}
+@media (max-width:480px){.logo .sym{height:36px}.logo .word{height:24px}}
+.nav ul{display:flex;gap:38px;list-style:none;margin:0;padding:0}
+.nav ul a{font-size:11px;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;opacity:.9}
+.nav ul a:hover{color:var(--arena)}
+.icons{display:flex;gap:18px;align-items:center}
+.icons a{display:grid;place-items:center;width:34px;height:34px}
+.icons svg{width:20px;height:20px}
+.menu-btn{display:none;background:none;border:0;color:inherit;padding:6px;cursor:pointer}
+
+/* HERO */
+.hero{position:relative;background:var(--esm);color:var(--crema);overflow:hidden}
+.hero-img{position:absolute;inset:0 0 0 44%;background:url(img/hero-arete.jpg) 50% 45%/cover no-repeat}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--esm) 0%,rgba(18,63,51,.6) 22%,rgba(18,63,51,0) 55%)}
+.hero .wrap{position:relative;padding-block:clamp(72px,11vw,128px)}
+.hero-copy{max-width:540px;display:grid;gap:18px}
+.hero h1{font-size:clamp(32px,4.4vw,54px)}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.btn-fill{background:var(--crema);color:var(--esm);border-color:var(--crema)}
+.btn-fill:hover{background:transparent;color:var(--crema)}
+.hero-firma{font-family:var(--f-script);font-size:28px;color:var(--arena);margin-top:6px}
+.hero p{margin:0;font-size:15px;font-weight:300;max-width:460px;color:rgba(245,242,236,.9)}
+
+/* COLECCIÓN */
+.coleccion{padding-block:clamp(64px,8vw,96px)}
+.sec-head{display:grid;justify-items:center;text-align:center;gap:14px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(30px,4vw,44px);color:var(--tinta)}
+.sec-head p{margin:0;color:var(--tinta-suave)}
+.catalogo-cta{display:grid;justify-items:center;gap:14px;margin-top:48px;text-align:center}
+.catalogos{background:var(--arena-soft)}
+.catalogos .wrap{padding-block:clamp(64px,8vw,96px)}
+.cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cat-card{display:grid;gap:14px;justify-items:center;text-align:center;text-decoration:none;color:inherit}
+.cat-card img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s ease}
+.cat-card:hover img{transform:scale(1.03)}
+.cat-card h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:26px;text-transform:uppercase;letter-spacing:.06em}
+.cat-card span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--esm);border-bottom:1px solid var(--oro);padding-bottom:3px}
+.cat-extra{text-align:center;margin:36px 0 0;color:var(--tinta-suave)}
+@media (max-width:760px){.cat-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto}}
+.catalogo-cta p{margin:0;font-family:var(--f-display);font-style:italic;font-size:22px;color:var(--tinta-suave)}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 30px;margin-bottom:36px}
+.tab{background:none;border:0;border-bottom:1px solid transparent;padding:6px 2px;font-family:var(--f-sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--tinta-suave);cursor:pointer}
+.tab[aria-selected="true"]{color:var(--esm);border-color:var(--oro)}
+.carousel{position:relative}
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
+.card{scroll-snap-align:start;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit;font:inherit;min-width:0}
+.card figure{margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--arena-soft)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.card:hover img{transform:scale(1.04)}
+.card .price{display:block;font-family:var(--f-display);font-weight:500;font-size:22px;color:var(--esm);margin-top:2px}
+.card .code{display:block;font-size:11px;letter-spacing:.12em;color:var(--tinta-suave);margin-top:4px}
+.more-wrap{display:flex;justify-content:center;margin-top:36px}
+.btn-outline{color:var(--esm);border-color:var(--esm)}
+.btn-outline:hover{background:var(--esm);color:var(--crema)}
+.card{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+.card figure{width:100%}
+.lb-info .lb-price{font-family:var(--f-display);font-size:30px;color:var(--esm);margin:0}
+.card h3{margin:16px 0 4px;font-family:var(--f-sans);font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.card span{font-size:13px;color:var(--tinta-suave)}
+.arrow{position:absolute;top:calc(50% - 40px);width:40px;height:40px;display:grid;place-items:center;background:none;border:0;color:var(--tinta);cursor:pointer}
+.arrow svg{width:14px;height:24px}
+.arrow.prev{left:-52px}.arrow.next{right:-52px}
+.arrow[disabled]{opacity:.2;cursor:default}
+
+/* HISTORIA */
+.historia{display:grid;grid-template-columns:1fr 1fr;background:var(--arena-soft);position:relative;overflow:hidden}
+.historia-img{min-height:600px;background:url(img/majo-maria-antonia-2.jpg) 45% 40%/cover no-repeat}
+.historia-txt{position:relative;padding:clamp(48px,7vw,96px) max(var(--gut-r),clamp(24px,6vw,88px)) clamp(48px,7vw,96px) clamp(24px,6vw,88px);display:grid;align-content:center;gap:20px;max-width:620px;min-width:0}
+.historia h2{font-size:clamp(28px,3.2vw,38px)}
+.historia p{margin:0;color:#3D423D;max-width:46ch}
+.firma{display:flex;align-items:baseline;gap:16px;margin-top:4px}
+.firma{flex-wrap:wrap}
+.firma b{font-family:var(--f-script);font-weight:400;font-size:36px;color:var(--esm);line-height:1}
+.firma span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--tinta-suave)}
+.lineas{position:absolute;right:-60px;top:-20px;width:300px;height:110%;pointer-events:none;opacity:.55}
+
+/* MOMENTOS */
+.momentos{background:var(--esm);color:var(--crema)}
+.momentos .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center;padding-block:clamp(64px,8vw,104px)}
+.mom-head{display:grid;gap:18px;min-width:0}
+.mom-head h2{font-size:clamp(28px,3.4vw,42px)}
+.mom-head p{margin:0;font-weight:300;max-width:48ch;color:rgba(245,242,236,.88)}
+.mom-head .mom-script{font-family:var(--f-display);font-style:italic;font-size:22px;line-height:1.4;color:var(--arena)}
+.mom-list{display:grid;gap:26px;min-width:0}
+.mom-list ol{list-style:none;margin:0;padding:0;counter-reset:m}
+.mom-list li{font-family:var(--f-display);font-size:clamp(19px,1.9vw,23px);padding:12px 0;border-bottom:1px solid var(--esm-line);display:flex;gap:18px;align-items:baseline}
+.mom-list li::before{content:"♡";font-family:var(--f-sans);font-size:11px;color:var(--oro)}
+.mom-list .btn{justify-self:start}
+
+/* BENEFICIOS */
+.beneficios .wrap{padding-block:clamp(64px,8vw,96px)}
+.ben-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.ben{display:grid;justify-items:center;align-content:start;text-align:center;gap:8px;padding:6px 22px;border-left:1px solid #D9D0C1}
+.ben:first-child{border-left:0}
+.ben svg{width:26px;height:26px;color:var(--esm)}
+.ben h4{margin:6px 0 0;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.ben p{margin:0;font-size:13px;color:var(--tinta-suave);max-width:30ch}
+
+/* ASESORÍA */
+.asesoria{background:var(--arena-soft)}
+.asesoria .wrap{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:clamp(32px,6vw,88px);align-items:center;padding-block:clamp(56px,7vw,88px)}
+.asesoria img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.ase-txt{display:grid;gap:18px;min-width:0;max-width:560px}
+.ase-txt h2{font-size:clamp(28px,3.4vw,42px)}
+.ase-txt p{margin:0;color:#3D423D}
+.ase-txt .btn{justify-self:start;margin-top:6px}
+
+/* CIERRE */
+.cierre .wrap{display:grid;justify-items:center;text-align:center;gap:18px;padding-block:clamp(72px,9vw,120px);max-width:820px}
+.cierre h2{font-size:clamp(28px,3.6vw,44px)}
+.cierre p{margin:0;color:var(--tinta-suave);max-width:52ch}
+.cierre-script{font-family:var(--f-script);font-size:clamp(30px,3.4vw,42px);color:var(--esm);margin-block:4px 10px}
+
+/* FOOTER */
+footer{background:var(--esm-deep);color:var(--crema)}
+footer .wrap{padding-block:52px 34px;display:grid;gap:36px}
+.foot-top{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center}
+.foot-top ul{display:flex;gap:34px;list-style:none;margin:0;padding:0;justify-content:center;flex-wrap:wrap}
+.foot-top ul a{font-size:11px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none}
+.contacto{font-size:13px;color:rgba(245,242,236,.75);text-align:right;line-height:1.8}
+.foot-bot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid var(--esm-line);padding-top:24px;font-size:12px;color:rgba(245,242,236,.7)}
+.foot-bot .script{font-family:var(--f-script);font-size:24px;color:var(--arena)}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(12,44,35,.92);display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top,0px)) var(--gut-r) max(20px,env(safe-area-inset-bottom,0px)) var(--gut-l)}
+[hidden]{display:none!important}
+.lb-box{background:var(--crema);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);max-width:900px;width:100%;max-height:100%;overflow:auto}
+.lb-box img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.lb-info{padding:clamp(24px,4vw,48px);display:grid;align-content:center;gap:16px}
+.lb-info h3{font-family:var(--f-display);font-weight:400;font-size:32px;text-transform:uppercase;letter-spacing:.04em;margin:0;line-height:1.1}
+.lb-info p{margin:0;color:var(--tinta-suave)}
+.lb-thumbs{display:flex;gap:8px}
+.lb-thumbs button{width:56px;aspect-ratio:4/5;padding:0;border:1px solid transparent;background:none;cursor:pointer}
+.lb-thumbs button[aria-pressed="true"]{border-color:var(--oro)}
+.lb-thumbs img{width:100%;height:100%;object-fit:cover}
+.lb-close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));background:none;border:0;color:var(--crema);font-size:32px;cursor:pointer;line-height:1;width:44px;height:44px}
+
+@media (max-width:1240px){.arrow.prev{left:-8px}.arrow.next{right:-8px}.arrow{background:rgba(245,242,236,.85)}}
+@media (max-width:900px){
+  .nav ul{display:none}
+  .nav.open ul{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--esm-deep);padding:8px var(--gut-r) 16px var(--gut-l);border-bottom:1px solid var(--esm-line)}
+  .nav.open ul a{display:block;padding:12px 0}
+  .menu-btn{display:block}
+  .track{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .historia{grid-template-columns:1fr}
+  .historia-img{min-height:380px}
+  .momentos .wrap{grid-template-columns:1fr}
+  .asesoria .wrap{grid-template-columns:1fr}
+  .asesoria img{max-width:340px}
+  .ben-grid{grid-template-columns:repeat(2,1fr);row-gap:36px}
+  .ben:nth-child(3){border-left:0}
+  .foot-top{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .contacto{text-align:center}
+  .foot-bot{justify-content:center;text-align:center}
+}
+@media (max-width:640px){
+  .lb-box{grid-template-columns:1fr}
+  .lb-box img{aspect-ratio:1}
+  .hero-img{left:0;background-position:50% 40%}
+  .hero-img::after{background:linear-gradient(180deg,rgba(18,63,51,.55) 0%,rgba(18,63,51,.9) 55%,var(--esm) 100%)}
+  .hero .wrap{padding-top:220px}
+}
+@media (max-width:480px){
+  .track{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+  .ben-grid{grid-template-columns:1fr}
+  .ben{border-left:0}
+  .icons .ig{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head><body style="margin:0">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 16 10"><path d="M0 5h15M11 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M4.2 19.8l1.1-3.9A8.2 8.2 0 1 1 8.4 19z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.6 1.4c.1.2 0 .4-.1.6l-.5.6c.6 1.1 1.5 2 2.6 2.6l.6-.5c.2-.1.4-.2.6-.1l1.4.6c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.8-.6.3-1.6.4-3.3-.5-1.8-1-3-2.7-3.4-3.7-.4-1-.3-1.9 0-2.2z" fill="currentColor"/></symbol>
+</svg>
+
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1128115833343480&amp;ev=PageView&amp;noscript=1"></noscript>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Marianto Emeralds, inicio"><img class="sym" src="img/logo-simbolo.png" alt=""><img class="word" src="img/logo-texto.png" alt="Marianto Emeralds &amp; Jewelry"></a>
+    <ul id="menu">
+      <li><a href="#coleccion">Colección</a></li>
+      <li><a href="#historia">Nuestra historia</a></li>
+      <li><a href="#momentos">Momentos</a></li>
+      <li><a href="#asesoria">Contacto</a></li>
+    </ul>
+    <div class="icons">
+      <a class="ig" href="https://www.instagram.com/marianto_emeralds/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#ig"/></svg></a>
+      <a data-wa="¡Hola, Majo! ♡ Conocí Marianto Emeralds y me encantaron tus joyas. Me gustaría conocer más sobre tus piezas y recibir asesoría para elegir la ideal para mí. ✨" href="https://www.instagram.com/marianto_emeralds/" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg width="22" height="14" viewBox="0 0 22 14"><path d="M0 1h22M0 7h22M0 13h22" stroke="currentColor" stroke-width="1.2"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-img" role="img" aria-label="Aretes de esmeralda colombiana con halo de brillantes"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Marianto Emeralds · Esmeraldas colombianas</span>
+      <h1 class="h-display">Hay historias que merecen una joya para toda la vida.</h1>
+      <p>Hay momentos que quisiéramos guardar para siempre. Una promesa, un logro, una persona, una nueva versión de ti.</p>
+      <p>En Marianto Emeralds transformamos esos momentos en joyas con esmeraldas colombianas, elegidas con cariño para que cada pieza tenga un significado tan especial como la historia que representa.</p>
+      <div class="hero-btns">
+        <a class="btn btn-light btn-fill" href="#coleccion">Encuentra tu joya <svg><use href="#arr"/></svg></a>
+        <a class="btn btn-light" data-wa="¡Hola, Majo! ♡ Conocí Marianto Emeralds y me encantaron tus joyas. Me gustaría conocer más sobre tus piezas y recibir asesoría para elegir la ideal para mí. ✨" href="https://www.instagram.com/marianto_emeralds/" target="_blank" rel="noopener">Conversemos por WhatsApp</a>
+      </div>
+      <span class="hero-firma">Joyas que cuentan historias eternas.</span>
+    </div>
+  </div>
+</section>
+
+<section class="coleccion" id="coleccion">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow both">Colección</span>
+      <h2 class="h-display">La colección Marianto</h2>
+      <p>Diseñadas para los momentos que importan.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Categorías">
+      <button class="tab" role="tab" id="tab-pendientes" aria-selected="true" data-cat="pendientes">Pendientes</button>
+      <button class="tab" role="tab" id="tab-anillos" aria-selected="false" data-cat="anillos">Anillos</button>
+      <button class="tab" role="tab" id="tab-dijes" aria-selected="false" data-cat="dijes">Dijes</button>
+      <button class="tab" role="tab" id="tab-cadenas" aria-selected="false" data-cat="cadenas">Cadenas</button>
+      <button class="tab" role="tab" id="tab-pulseras" aria-selected="false" data-cat="pulseras">Pulseras</button>
+    </div>
+    <div class="track" id="track" role="tabpanel"></div>
+    <div class="more-wrap"><button class="btn btn-outline" id="more" type="button">Ver todas</button></div>
+  </div>
+</section>
+
+
+<section class="historia" id="historia">
+  <div class="historia-img" role="img" aria-label="Majo con su hija María Antonia"></div>
+  <div class="historia-txt">
+    <svg class="lineas" viewBox="0 0 300 600" fill="none" stroke="#C8A45C" stroke-width="1"><path d="M240 0C120 120 300 220 180 330S90 520 220 600"/><path d="M290 20C170 150 330 260 220 360S150 540 270 610"/></svg>
+    <span class="eyebrow">Detrás de cada joya, una historia</span>
+    <h2 class="h-display">Todo comenzó con el amor más grande de mi vida.</h2>
+    <p>Soy María José, aunque todos me dicen Majo. Marianto Emeralds nació del amor y lleva el nombre de mi hija, María Antonia. Ella es mi inspiración, mi motor y el recordatorio más bonito de que las cosas verdaderamente valiosas siempre tienen una historia detrás.</p>
+    <p>Quise crear una marca donde las joyas fueran mucho más que algo bonito para llevar puesto. Donde cada persona pudiera encontrar una pieza que hablara de ella, de sus sueños, de sus personas favoritas y de esos momentos que merecen quedarse para siempre.</p>
+    <p>Por eso, detrás de Marianto estoy yo. Quiero escucharte, conocer lo que buscas y acompañarte a elegir esa joya que sientas tuya desde el primer momento. Cada esmeralda colombiana es seleccionada con especial cuidado, porque sé que lo que estás eligiendo puede convertirse en uno de tus recuerdos más preciados.</p>
+    <div class="firma"><b>Con cariño, Majo</b><span>Fundadora de Marianto Emeralds · Popayán</span></div>
+  </div>
+</section>
+
+<section class="momentos" id="momentos">
+  <div class="wrap">
+    <div class="mom-head">
+      <span class="eyebrow">Momentos que merecen quedarse</span>
+      <h2 class="h-display">Hay momentos que no se repiten. Hay joyas que te los recuerdan.</h2>
+      <p>Para ese día que llevas tanto tiempo esperando. Para celebrar lo que has conseguido, honrar a quien amas o simplemente regalarte algo que te recuerde cuánto has crecido.</p>
+      <p class="mom-script">No necesitas una ocasión especial para tener una joya con significado. A veces, el motivo eres tú.</p>
+    </div>
+    <div class="mom-list">
+      <ol>
+        <li>El día que dijiste «sí».</li>
+        <li>Ese logro por el que tanto trabajaste.</li>
+        <li>La llegada de un hijo.</li>
+        <li>Un cumpleaños inolvidable.</li>
+        <li>Un nuevo comienzo.</li>
+        <li>Un regalo para alguien que amas.</li>
+        <li>Porque sí, porque te lo mereces.</li>
+      </ol>
+      <a class="btn btn-light" data-wa="Hola, Majo. Estoy buscando una joya para celebrar un momento especial y quisiera que me ayudaras a elegir." href="https://www.instagram.com/marianto_emeralds/" target="_blank" rel="noopener">Cuéntame qué quieres celebrar <svg><use href="#arr"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="beneficios" aria-labelledby="benTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow both">Lo que hace especial a Marianto</span>
+      <h2 class="h-display" id="benTitle">Cada detalle importa. Tu historia también.</h2>
+      <p>Elegir una joya es algo personal. Por eso queremos que disfrutes cada parte de esa elección.</p>
+    </div>
+    <div class="ben-grid">
+      <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M7 3h10l4 5-9 13L3 8z"/><path d="M3 8h18M9 3l3 5 3-5M12 8v13"/></svg><h4>Esmeraldas colombianas</h4><p>Seleccionamos cuidadosamente nuestras piedras, valorando la belleza y singularidad de cada una.</p></div>
+      <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><h4>Tu joya llega hasta ti</h4><p>Enviamos a toda Colombia y Estados Unidos para acompañarte estés donde estés.</p></div>
+      <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><h4>Una joya a tu manera</h4><p>Te acompañamos a encontrar esa pieza que conecte con lo que quieres expresar.</p></div>
+      <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg><h4>Hazla tuya desde hoy</h4><p>Puedes separar tu joya con un abono y recibir asesoría personalizada durante tu elección.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="asesoria" id="asesoria">
+  <div class="wrap">
+    <img src="img/majo-asesoria.jpg" alt="Majo en su oficina con una bandeja de anillos de esmeralda" loading="lazy">
+    <div class="ase-txt">
+      <span class="eyebrow">Asesoría personal</span>
+      <h2 class="h-display">Me encantará ayudarte a encontrar la tuya.</h2>
+      <p>Cuéntame qué estás buscando, para quién es o qué momento quieres celebrar. No importa si ya tienes una idea en mente o si todavía no sabes qué elegir.</p>
+      <p>Estoy aquí para escucharte, mostrarte opciones y acompañarte hasta encontrar esa joya que simplemente sientas que es para ti.</p>
+      <a class="btn btn-solid" data-wa="Hola, Majo. No tengo una joya definida todavía, pero quisiera que me orientaras para encontrar una especial." href="https://www.instagram.com/marianto_emeralds/" target="_blank" rel="noopener">Hablemos por WhatsApp <svg><use href="#arr"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="wrap">
+    <h2 class="h-display">Algunas historias se cuentan. Otras se llevan para siempre.</h2>
+    <p>Una esmeralda puede convertirse en el recuerdo de un día, de una persona o de una versión de ti que siempre querrás recordar.</p>
+    <span class="cierre-script">Joyas que cuentan historias eternas.</span>
+    <a class="btn btn-solid" href="#coleccion">Encuentra esa joya especial <svg><use href="#arr"/></svg></a>
+  </div>
+</section>
+</main>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="logo-foot" href="#inicio"><img src="img/logo-completo.png" alt="Marianto Emeralds &amp; Jewelry"></a>
+      <ul>
+        <li><a href="#coleccion">Colección</a></li>
+        <li><a href="#historia">Historia</a></li>
+        <li><a data-wa="¡Hola, Majo! ♡ Conocí Marianto Emeralds y me encantaron tus joyas. Me gustaría conocer más sobre tus piezas y recibir asesoría para elegir la ideal para mí. ✨" href="https://www.instagram.com/marianto_emeralds/" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://www.instagram.com/marianto_emeralds/" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+      <div class="contacto">Popayán, Cauca · Colombia<br>WhatsApp +57 321 266 7717<br>@marianto_emeralds</div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 María Antonia Emeralds. Todos los derechos reservados.</span>
+      <span class="script">No es solo la joya que eliges. Es todo lo que significa para ti.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <button class="lb-close" id="lbClose" aria-label="Cerrar">×</button>
+  <div class="lb-box">
+    <img id="lbImg" src="" alt="">
+    <div class="lb-info">
+      <span class="eyebrow" id="lbCat"></span>
+      <h3 id="lbTitle"></h3>
+      <p id="lbDesc"></p>
+      <p class="lb-price" id="lbPrice"></p>
+      <div class="lb-thumbs" id="lbThumbs"></div>
+      <a class="btn btn-solid" id="lbWa" href="https://www.instagram.com/marianto_emeralds/" target="_blank" rel="noopener" style="justify-self:start">Pregunta por esta joya <svg><use href="#arr"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Cuando Majo dé su número, escríbelo aquí con indicativo, sin + ni espacios. Ej: "573001234567" */
+/* ===== PÍXEL DE META =====
+   Pega aquí el ID del píxel (solo números), por ejemplo "1234567890123456".
+   Mientras esté vacío, el píxel no se carga. */
+const META_PIXEL_ID = "1128115833343480";
+if (META_PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', META_PIXEL_ID);
+  fbq('track', 'PageView');
+}
+const metaEvent = (ev, params) => { try { if (window.fbq) fbq('track', ev, params || {}); } catch (e) {} };
+document.addEventListener("click", e => {
+  const a = e.target.closest("a"); if (!a) return;
+  if (a.hasAttribute("data-wa") || a.id === "lbWa" || /whatsapp/.test(a.href)) metaEvent("Contact", {content_name: a.textContent.trim().slice(0, 60)});
+  else if (/\.pdf$|canva\.link/.test(a.href)) metaEvent("ViewContent", {content_name: a.dataset.cat || "Catálogo"});
+});
+
+const WHATSAPP = "573212667717";
+const IG = "https://www.instagram.com/marianto_emeralds/";
+const waLink = msg => WHATSAPP ? `https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(msg)}` : IG;
+document.querySelectorAll("[data-wa]").forEach(a => a.href = waLink(a.dataset.wa));
+
+const CATALOGO = {"pendientes": [{"img": "cat-pen-tm007", "name": "Topos Zafiro Azul", "code": "TM007", "price": "", "desc": "Pendientes en oro 18K 1,54 gr y zafiros azules naturales. 4.5 mm largo-3.8 mm ancho."}, {"img": "cat-pen-tm008", "name": "Topos Diamante", "code": "TM008", "price": "", "desc": "Pendientes oro 18K 1,17 Gr con el borde diamantado y diamantes naturales 2,50 mm diamante 4,20 mm arete total."}, {"img": "cat-pen-tm012", "name": "Topos Esmeralda Diamantado", "code": "TM012", "price": "", "desc": "Pendientes en oro18K 0,71 Gr, borde diamantado con esmeralda natural colombiana. 2.00 mm esmeralda 3.00 mm medida total."}, {"img": "cat-pen-nm032", "name": "Esmeralda Doble Halo", "code": "NM032", "price": "", "desc": "Pendientes oro18k 2,81 Gr, Esmeraldas naturales 3,70 mm cada esmeralda, dos halos de diamantes naturales."}, {"img": "cat-pen-fm012", "name": "Esmeralda y Marquesas", "code": "FM012", "price": "", "desc": "Pendientes Oro18K 5.79Gr, esmeraldas Colombianas naturales alta calidad 4MM, 1 CM medida total pendientes y diamantes naturales talla marquesa."}, {"img": "cat-pen-mt028", "name": "Corazón de Rubí", "code": "MT028", "price": "", "desc": "Pendientes oro 18K blanco 3,78 Gr, rubíes naturales (2.60 mm) y diamantes naturales."}, {"img": "cat-pen-mt026", "name": "Candongas Esmeralda Oro Blanco", "code": "MT026", "price": "", "desc": "Candongas en oro blanco 18K 1,76 Gr y esmeraldas colombianas naturales."}, {"img": "cat-pen-mt017", "name": "Candongas de Diamantes", "code": "MT017", "price": "", "desc": "Candongas oro18k 2,32 Gr y diamantes naturales."}, {"img": "cat-pen-tm011", "name": "Topos Rubí", "code": "TM011", "price": "", "desc": "Topos oro 18K 0,46 Gr con rubíes naturales 2.85 mm."}, {"img": "cat-pen-tm009", "name": "Topos Esmeralda Mini", "code": "TM009", "price": "", "desc": "Topos oro 18K 0,35 Gr y esmeraldas naturales 1,80 mm."}, {"img": "cat-pen-tm010", "name": "Topos Esmeralda Mini II", "code": "TM010", "price": "", "desc": "Topos oro 18K 0,35 Gr y esmeraldas naturales 1.80 mm."}, {"img": "cat-pen-ma013", "name": "Candongas Diamante", "code": "MA013", "price": "", "desc": "Candongas en oro18K 2,55Gr y diamantes naturales."}, {"img": "cat-pen-mt027", "name": "Trébol Oro Rosado", "code": "MT027", "price": "", "desc": "Topos oro 18K Oro rosado 3,20 Gr, esmeraldas naturales 2,00 mm, diamantes naturales , 1 CM medida total de los pendientes."}, {"img": "cat-pen-tm004", "name": "Topos Esmeralda Oro Blanco", "code": "TM004", "price": "", "desc": "Topos oro 18K oro blanco 1,40 Gr y esmeraldas naturales de alta calidad 4,10 mm."}, {"img": "cat-pen-tm005", "name": "Pendientes Esmeralda", "code": "TM005", "price": "", "desc": "Pendientes oro 18 K 1,43 Gr y esmeraldas naturales."}, {"img": "cat-pen-tm006", "name": "Esmeralda Rectangular", "code": "TM006", "price": "", "desc": "Pendientes en oro 18K con esmeraldas naturales talla rectangular."}, {"img": "cat-pen-mt029", "name": "Halo Doble Función", "code": "MT029", "price": "", "desc": "Topos DOBLE FUNCION en oro 18K 2,5 Gr con esmeraldas colombianas 2,5 mm, con un halo de diamantes naturales 5.60 mm medida total de los pendientes."}, {"img": "cat-pen-mt038", "name": "Doble Halo Doble Función", "code": "MT038", "price": "", "desc": "Pendientes oro 18K 3,73 Gr DOBLE FUNCION, con esmeraldas Colombianas 4.00 mm naturales y dos halos de Diamantes naturales 1.1 cm medida total de los pendientes."}, {"img": "cat-pen-mt030", "name": "Tres Esmeraldas", "code": "MT030", "price": "", "desc": "Pendientes oro 18K 0.80 Gr,con esmeraldas colombianas naturales, broche de seguridad."}, {"img": "cat-pen-mt045", "name": "Flor de Rubí", "code": "MT045", "price": "", "desc": "Pendientes oro 18k 2,17 Gr, con rubies naturales 3,24 mm y diamantes naturales 6.83 mm medidaa total."}, {"img": "cat-pen-mt040", "name": "Chatón Esmeralda", "code": "MT040", "price": "", "desc": "Pendientes en oro 18K 1,93 Gr biselados y esmeraldas naturales 5,60 mm medida de las esmeraldas."}, {"img": "cat-pen-dm005", "name": "Topos Circón", "code": "DM005", "price": "", "desc": "Pendientes oro18k 1,94 Gr con circon 6MM ."}, {"img": "cat-pen-tm001", "name": "Topos Diamante 3 mm", "code": "TM001", "price": "", "desc": "Pendientes oro 18k y diamantes naturales de 3.00 mm"}, {"img": "cat-pen-tm003", "name": "Esmeralda Larga", "code": "TM003", "price": "", "desc": "Pendientes en oro 18K 1,46 Gr y esmeraldas Colombianas. 1 CM de largo 8,33 MM de ancho."}, {"img": "cat-pen-tm002", "name": "Topos Esmeralda", "code": "TM002", "price": "", "desc": "Pendientes en oro 18 k 0,70 Gr, y esmeraldas Colombianas naturales. 3.30 mm"}, {"img": "cat-pen-df012", "name": "Trébol Clásico", "code": "DF012", "price": "", "desc": "Pendientes oro 18K 2,72 Gr en forma de trébol."}, {"img": "cat-pen-cn015", "name": "Pendientes Diamantados", "code": "CN015", "price": "", "desc": "Pendientes diamantados en oro 18K 0,81Gr."}, {"img": "cat-pen-cn096", "name": "Topos Balín", "code": "CN096", "price": "", "desc": "Topos balin diamantados oro18K 1,07Gr"}, {"img": "cat-pen-cn009", "name": "Candongas Oro", "code": "CN009", "price": "", "desc": "Candongas oro 18K 2,26 Gr."}, {"img": "cat-pen-cn007", "name": "Candongas Oro II", "code": "CN007", "price": "", "desc": "Candongas oro 18K 2.23 GR."}, {"img": "cat-pen-tm014", "name": "Topos Oro", "code": "TM014", "price": "", "desc": "Topos en oro 18K, 0,98 Gr."}, {"img": "cat-pen-tm013", "name": "Topos Oro II", "code": "TM013", "price": "", "desc": "Topos en oro 18K, 1,08 Gr."}], "dijes": [{"img": "cat-dij-md039", "name": "Cruz Oro Rosado", "code": "MD039", "price": "", "desc": "4.5 cm largo, 3.8 cm ancho, 6.00 Gr Oro 18K rosado macizo, 24 esmeraldas naturales, 0.72 cts aprox, 108 diamantes naturales."}, {"img": "cat-dij-fm007", "name": "Óvalo Halo", "code": "FM007", "price": "", "desc": "2.7 cm largo, 1.5 cm ancho, 2.92 Gr Oro 18K amarillo macizo, esmeralda natural (1,21 ct aprox, 32 diamantes naturales."}, {"img": "cat-dij-fm013", "name": "Flor de Esmeralda", "code": "FM013", "price": "", "desc": "2.00 cm largo, 1.10 cm ancho, 2.75 Gr Oro 18K amarillo macizo, esmeralda natural (0.30 ct aprox, 12 diamantes naturales."}, {"img": "cat-dij-md038", "name": "Corazón de Rubí", "code": "MD038", "price": "", "desc": "2.1 cm largo, 1.5 cm ancho, 1,76 Gr Oro 18K Blanco macizo, Rubí natural (0.20 ct aprox), 26 diamantes naturales."}, {"img": "cat-dij-dm024", "name": "Dije Oro Blanco", "code": "DM024", "price": "", "desc": "1.8 cm largo, 1.0 cm ancho, 1,75 Gr Oro 18K Blanco macizo, (0.40 ct aprox)"}, {"img": "cat-dij-md015", "name": "Dije con Cadena", "code": "MD015", "price": "", "desc": "43 cm cadena 1.4 cm largo, 1.4 cm ancho, 3.65 Gr Oro 18K amarillo macizo, (0.60 ct aprox) 4 diamantes naturales."}, {"img": "cat-dij-md034", "name": "Cruz Delicada", "code": "MD034", "price": "", "desc": "2.00 cm largo, 8 mm ancho, 0.90 Gr oro 18K amarillo (0.12 ct aprox). Dos unidades disponibles (#MD034 y #MD027)."}, {"img": "cat-dij-md019", "name": "Cruz de Esmeraldas", "code": "MD019", "price": "", "desc": "3.2cm largo, 1.7 cm ancho, 1.90 Gr Oro 18K amarillo, (1.00 ct aprox)."}, {"img": "cat-dij-md025", "name": "Redondo con Circones", "code": "MD025", "price": "", "desc": "1.6 cm largo, 1.0 cm ancho, 1.44 Gr Oro 18K amarillo, (0.70 ct aprox), con circones."}, {"img": "cat-dij-md043", "name": "Redondo", "code": "MD043", "price": "", "desc": "1.1 cm largo,0.5cm ancho, 0.86 Gr Oro 18K amarillo, (0.40 ct aprox)."}, {"img": "cat-dij-dm017", "name": "Rectangular", "code": "DM017", "price": "", "desc": "1.4 cm largo,0.5cm ancho, 0.85 Gr Oro 18K amarillo, (0.40 ct aprox)."}, {"img": "cat-dij-md013", "name": "Tres Esmeraldas con Cadena", "code": "MD013", "price": "", "desc": "3 esmeraldas naturales talla redonda 2.5cm ancho, 3.20 Gr Oro 18K amarillo, (0.55 ct aprox), 47 cm total."}, {"img": "cat-dij-dm001", "name": "Lágrima", "code": "DM001", "price": "", "desc": "Esmeralda natural talla lagrima, 2.5 cm largo 1.0 cm ancho, 3.07 Gr Oro 18K amarillo, (5.01 ct aprox)."}, {"img": "cat-dij-dm019", "name": "Doble", "code": "DM019", "price": "", "desc": "Esmeralda natural talla cuadrada y redonda, 1.7 cm largo 0.4 cm ancho, 1.01 Gr Oro 18K amarillo, (0.28 ct aprox)."}, {"img": "cat-dij-mc004", "name": "Doble Halo", "code": "MC004", "price": "", "desc": "Esmeralda natural talla rectangular, 3.2 cm largo, 1.0 cm ancho, 3.00 Gr Oro 18K amarillo, (0.64 ct aprox), 50 diamantes naturales."}, {"img": "cat-dij-md035", "name": "Trébol de Esmeraldas", "code": "MD035", "price": "", "desc": "Esmeraldas naturales talla redonda, 1.8 cm largo, 0.9 cm ancho, 0.85 Gr oro 18K amarillo (0.64 ct aprox). Dos unidades disponibles (#MD035 y #MD033)."}, {"img": "cat-dij-md029", "name": "Redondo Mini", "code": "MD029", "price": "", "desc": "Esmeralda natural talla redonda, 1.7 cm largo, 0.7 cm ancho, 0.60 Gr oro 18K amarillo (0.3 ct aprox). Dos unidades disponibles (#MD029 y #MD031)."}, {"img": "cat-dij-ma005", "name": "Lágrima Mini", "code": "MA005", "price": "", "desc": "Esmeralda natural talla lagrima, 1.2 cm largo, 0.4 cm ancho, 0.58 Gr Oro 18K amarillo, (0.10ct aprox)."}, {"img": "cat-dij-md012", "name": "Tres Piedras", "code": "MD012", "price": "", "desc": "Esmeraldas naturales talla redonda, 1.3 cm largo, 0.7 cm ancho, 0.96Gr Oro 18K amarillo, (0.20ct aprox)."}, {"img": "cat-dij-md020", "name": "Rectangular Mini", "code": "MD020", "price": "", "desc": "Esmeralda natural talla rectangular, 1.2 cm largo, 0.4 cm ancho, 0.60Gr Oro 18K amarillo, (0.10 ct aprox)."}, {"img": "cat-dij-md042", "name": "Cruz 12 Esmeraldas", "code": "MD042", "price": "", "desc": "12 esmeraldas naturales talla redonda, 2.6 cm largo, 1.2 cm ancho, 1.34 Gr Oro 18K amarillo, (0.30 ct aprox)."}, {"img": "cat-dij-md041", "name": "Cruz Diamantes Azules", "code": "MD041", "price": "", "desc": "6 diamantes azules naturales talla redonda, 2.0 cm largo, 0.8 cm ancho, 0.86 Gr Oro 18K amarillo, (0.12 ct aprox)."}, {"img": "cat-dij-df009", "name": "Cruz Italiana", "code": "DF009", "price": "", "desc": "2.7cm largo, 1.7 cm ancho, 1.94Gr Oro 18K amarillo italiano."}, {"img": "cat-dij-md004", "name": "Cruz Nacional", "code": "MD004", "price": "", "desc": "2.6cm largo, 1.5 cm ancho, 2.17 Gr Oro 18K amarillo nacional."}, {"img": "cat-dij-dm004", "name": "Corazón y Esmeralda", "code": "DM004", "price": "", "desc": "1.6 cm largo, 1.1 cm ancho, 0.42 Gr Oro 18K amarillo, esmeralda natural talla redonda 0.2 cts."}, {"img": "cat-dij-cm001", "name": "Virgen", "code": "CM001", "price": "", "desc": "2.1cm largo, 1.0 cm ancho, 1.23Gr Oro 18K amarillo."}, {"img": "cat-dij-cm015", "name": "Trébol Oro Rosado", "code": "CM015", "price": "", "desc": "2.0 cm largo, 1.2 cm ancho, 1.55Gr Oro 18K rosado."}, {"img": "cat-dij-cn050", "name": "Caballo", "code": "CN050", "price": "", "desc": "2.0 cm largo, 1.8 cm ancho, 0.64Gr Oro 18K amarillo."}, {"img": "cat-dij-cn052", "name": "Caballo II", "code": "CN052", "price": "", "desc": "2.0 cm largo, 1.2 cm ancho, 1.82Gr Oro 18K."}, {"img": "cat-dij-cm014", "name": "Corazón Grabado", "code": "CM014", "price": "", "desc": "2.3cm largo, 2.0 cm ancho, 1.15 Gr Oro 18K+ MARCACIÓN A LASER."}, {"img": "cat-dij-cn084", "name": "Corazón", "code": "CN084", "price": "", "desc": "1.8cm largo, 1.3 cm ancho, 1.15 Gr Oro 18K."}, {"img": "cat-dij-cn049", "name": "Caballo III", "code": "CN049", "price": "", "desc": "1.8cm largo, 0.9cm ancho, 1.13 Gr Oro 18K."}, {"img": "cat-dij-dm030", "name": "Set Dije y Topos Esmeralda", "code": "DM030", "price": "", "desc": "Set de dije #DM030 y topos #TM012, 1,10 Gr, esmeraldas colombianas, borde diamantado."}, {"img": "cat-dij-dm028", "name": "Set Dije y Topos Diamante", "code": "DM028", "price": "", "desc": "Set de dije #DM028 y topos #TM08, 1,80 Gr, diamantes naturales, borde diamantado."}, {"img": "cat-dij-dm029", "name": "Dije Zafiro Azul", "code": "DM029", "price": "", "desc": "Dije 0,67 Gr con zafiro azul. Hace set con los topos #TM07."}], "cadenas": [{"img": "cat-cad-c007", "name": "Tejido Ice", "code": "C007", "price": "", "desc": "Cadena oro rosado y oro blanco, diamantada, italiano especial, 45 cm, 6.2 gr."}, {"img": "cat-cad-dm02", "name": "Veneciana 50 cm", "code": "DM02", "price": "", "desc": "Cadena tejido veneciana, 1.12 gr, 50 cm."}, {"img": "cat-cad-c003", "name": "Veneciana 50 cm II", "code": "C003", "price": "", "desc": "Cadena tejido veneciana, 1.92 gr, 50 cm."}, {"img": "cat-cad-c006", "name": "Veneciana 53 cm", "code": "C006", "price": "", "desc": "Cadena tejido veneciana, 1.31 gr, 53 cm."}, {"img": "cat-cad-c005", "name": "Veneciana Fina", "code": "C005", "price": "", "desc": "Cadena tejido veneciana, 0.90 gr, 50 cm."}, {"img": "cat-cad-cm017", "name": "Fígaro 45 cm", "code": "CM017", "price": "", "desc": "Cadena tejido fígaro, 2.80 gr, 45 cm."}, {"img": "cat-cad-cm005", "name": "Fígaro Fina", "code": "CM005", "price": "", "desc": "Cadena tejido fígaro, 1.15 gr, 45.3 cm."}, {"img": "cat-cad-c004", "name": "Rolo Mini", "code": "C004", "price": "", "desc": "Cadena tejido rolo mini, 2.06 gr, 50 cm."}, {"img": "cat-cad-cn094", "name": "Tejido Nacional", "code": "CN094", "price": "", "desc": "Cadena tejido nacional, 2.94 gr, 40 cm."}]};
+const _o = a => ({img:a[0], name:a[1], desc:a[2], alt2:a[3]});
+const JOYAS = {
+  pendientes: CATALOGO.pendientes,
+  anillos: [
+    ["anillo-redondo","Esmeralda Redonda","Esmeralda redonda con un brillante a cada lado.","anillo-redondo-2"],
+    ["anillo-esmeralda-brillantes","Esmeralda y Destellos","Talla esmeralda con tres brillantes a cada lado."],
+    ["anillo-abrazo","Abrazo","Esmeralda cuadrada abrazada por un arco de oro y brillantes."],
+    ["anillo-vintage","Halo Vintage","Esmeralda con halo de brillantes y aro trabajado."],
+    ["anillo-gota","Gota","Esmeralda en gota sobre un aro en V."],
+    ["anillo-baguette","Baguette","Una esmeralda alargada, delicada y para todos los días."],
+    ["anillo-riel","Riel","Esmeraldas y brillantes intercalados en riel."],
+    ["anillo-hilo","Hilo de Esmeraldas","Aro fino con cuatro esmeraldas pequeñas.","anillo-hilo-2"]
+  ].map(_o),
+  dijes: CATALOGO.dijes,
+  cadenas: CATALOGO.cadenas,
+  pulseras: [
+    ["pulseras","Punto de Luz","Pulseras finas con una esmeralda al centro."],
+    ["pulsera","Brazalete Esmeraldas","Brazalete con esmeraldas cuadradas y brillantes."]
+  ].map(_o)
+};
+const CAT_NAME = {pendientes:"Pendientes",anillos:"Anillos",dijes:"Dijes",cadenas:"Cadenas",pulseras:"Pulseras"};
+const track = document.getElementById("track");
+let cat = "pendientes";
+let showAll = false;
+
+function render(){
+  const list = JOYAS[cat];
+  const lim = showAll ? list.length : 8;
+  track.innerHTML = list.slice(0, lim).map((j,i)=>`
+    <button class="card" data-i="${i}" aria-label="Ver ${j.name}">
+      <figure><img src="img/${j.img}.jpg" alt="${CAT_NAME[cat]}: ${j.name}" loading="lazy"></figure>
+      <h3>${j.name}</h3>${j.code ? `<small class="code">Ref. ${j.code}</small>` : ""}
+    </button>`).join("");
+  const more = document.getElementById("more");
+  more.hidden = list.length <= 8;
+  more.textContent = showAll ? "Ver menos" : `Ver todas (${list.length})`;
+}
+document.getElementById("more").onclick = () => { showAll = !showAll; render(); if(!showAll) document.getElementById("coleccion").scrollIntoView({behavior:"smooth"}); };
+
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x===t));
+  cat = t.dataset.cat; showAll = false; render();
+});
+
+const lb = document.getElementById("lb");
+track.addEventListener("click", e => {
+  const c = e.target.closest(".card"); if(!c) return;
+  const j = JOYAS[cat][c.dataset.i]; const {img,name,alt2} = j;
+  const desc = (j.code ? `Ref. ${j.code}. ` : "") + (j.desc || "");
+  const lbImg = document.getElementById("lbImg");
+  lbImg.src = `img/${img}.jpg`;
+  const th = document.getElementById("lbThumbs");
+  const fotos = alt2 ? [img, alt2] : [];
+  th.innerHTML = fotos.map((f,i)=>`<button aria-label="Foto ${i+1}" aria-pressed="${i===0}" data-f="${f}"><img src="img/${f}.jpg" alt=""></button>`).join("");
+  th.onclick = ev => { const b = ev.target.closest("button"); if(!b) return; lbImg.src = `img/${b.dataset.f}.jpg`; th.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); };
+  document.getElementById("lbImg").alt = name;
+  document.getElementById("lbCat").textContent = CAT_NAME[cat];
+  document.getElementById("lbTitle").textContent = name;
+  document.getElementById("lbDesc").textContent = desc;
+  document.getElementById("lbPrice").hidden = true;
+  document.getElementById("lbWa").href = waLink(`Hola, Majo. Me encantó la joya "${name}"${j.code ? ` (Ref. ${j.code})` : ""} y quisiera conocer más sobre ella.`);
+  metaEvent("ViewContent", {content_name: name, content_category: CAT_NAME[cat]});
+  lb.hidden = false; document.getElementById("lbClose").focus();
+});
+const closeLb = () => lb.hidden = true;
+document.getElementById("lbClose").onclick = closeLb;
+lb.addEventListener("click", e => { if(e.target === lb) closeLb(); });
+addEventListener("keydown", e => { if(e.key === "Escape") closeLb(); });
+
+const nav = document.getElementById("nav"), mb = document.getElementById("menuBtn");
+mb.onclick = () => { const o = nav.classList.toggle("open"); mb.setAttribute("aria-expanded", o); };
+document.querySelectorAll("#menu a").forEach(a => a.onclick = () => { nav.classList.remove("open"); mb.setAttribute("aria-expanded", false); });
+
+render();
+</script>
+</body></html>
