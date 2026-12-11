@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Marianto Emeralds</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="icon" type="image/png" href="favicon.png">
 <meta name="facebook-domain-verification" content="3c6qjigzcl4c5o63ucf6qr7avkta5i" />
 <meta name="description" content="María Antonia Emeralds: joyas con esmeralda colombiana desde Popayán, para cada capítulo de tu historia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,7 +58,7 @@ a{color:inherit}
 
 /* HERO */
 .hero{position:relative;background:var(--esm);color:var(--crema);overflow:hidden}
-.hero-img{position:absolute;inset:0 0 0 44%;background:url(img/hero-arete.jpg) 50% 45%/cover no-repeat}
+.hero-img{position:absolute;inset:0 0 0 44%;background:url(hero-arete.jpg) 50% 45%/cover no-repeat}
 .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--esm) 0%,rgba(18,63,51,.6) 22%,rgba(18,63,51,0) 55%)}
 .hero .wrap{position:relative;padding-block:clamp(72px,11vw,128px)}
 .hero-copy{max-width:540px;display:grid;gap:18px}
@@ -112,7 +112,7 @@ a{color:inherit}
 
 /* HISTORIA */
 .historia{display:grid;grid-template-columns:1fr 1fr;background:var(--arena-soft);position:relative;overflow:hidden}
-.historia-img{min-height:600px;background:url(img/majo-maria-antonia-2.jpg) 45% 40%/cover no-repeat}
+.historia-img{min-height:600px;background:url(majo-maria-antonia-2.jpg) 45% 40%/cover no-repeat}
 .historia-txt{position:relative;padding:clamp(48px,7vw,96px) max(var(--gut-r),clamp(24px,6vw,88px)) clamp(48px,7vw,96px) clamp(24px,6vw,88px);display:grid;align-content:center;gap:20px;max-width:620px;min-width:0}
 .historia h2{font-size:clamp(28px,3.2vw,38px)}
 .historia p{margin:0;color:#3D423D;max-width:46ch}
@@ -227,7 +227,7 @@ footer .wrap{padding-block:52px 34px;display:grid;gap:36px}
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1128115833343480&amp;ev=PageView&amp;noscript=1"></noscript>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="#inicio" aria-label="Marianto Emeralds, inicio"><img class="sym" src="img/logo-simbolo.png" alt=""><img class="word" src="img/logo-texto.png" alt="Marianto Emeralds &amp; Jewelry"></a>
+    <a class="logo" href="#inicio" aria-label="Marianto Emeralds, inicio"><img class="sym" src="logo-simbolo.png" alt=""><img class="word" src="logo-texto.png" alt="Marianto Emeralds &amp; Jewelry"></a>
     <ul id="menu">
       <li><a href="#coleccion">Colección</a></li>
       <li><a href="#historia">Nuestra historia</a></li>
@@ -334,7 +334,7 @@ footer .wrap{padding-block:52px 34px;display:grid;gap:36px}
 
 <section class="asesoria" id="asesoria">
   <div class="wrap">
-    <img src="img/majo-asesoria.jpg" alt="Majo en su oficina con una bandeja de anillos de esmeralda" loading="lazy">
+    <img src="majo-asesoria.jpg" alt="Majo en su oficina con una bandeja de anillos de esmeralda" loading="lazy">
     <div class="ase-txt">
       <span class="eyebrow">Asesoría personal</span>
       <h2 class="h-display">Me encantará ayudarte a encontrar la tuya.</h2>
@@ -358,7 +358,7 @@ footer .wrap{padding-block:52px 34px;display:grid;gap:36px}
 <footer id="contacto">
   <div class="wrap">
     <div class="foot-top">
-      <a class="logo-foot" href="#inicio"><img src="img/logo-completo.png" alt="Marianto Emeralds &amp; Jewelry"></a>
+      <a class="logo-foot" href="#inicio"><img src="logo-completo.png" alt="Marianto Emeralds &amp; Jewelry"></a>
       <ul>
         <li><a href="#coleccion">Colección</a></li>
         <li><a href="#historia">Historia</a></li>
@@ -443,7 +443,7 @@ function render(){
   const lim = showAll ? list.length : 8;
   track.innerHTML = list.slice(0, lim).map((j,i)=>`
     <button class="card" data-i="${i}" aria-label="Ver ${j.name}">
-      <figure><img src="img/${j.img}.jpg" alt="${CAT_NAME[cat]}: ${j.name}" loading="lazy"></figure>
+      <figure><img src="${j.img}.jpg" alt="${CAT_NAME[cat]}: ${j.name}" loading="lazy"></figure>
       <h3>${j.name}</h3>${j.code ? `<small class="code">Ref. ${j.code}</small>` : ""}
     </button>`).join("");
   const more = document.getElementById("more");
@@ -463,11 +463,11 @@ track.addEventListener("click", e => {
   const j = JOYAS[cat][c.dataset.i]; const {img,name,alt2} = j;
   const desc = (j.code ? `Ref. ${j.code}. ` : "") + (j.desc || "");
   const lbImg = document.getElementById("lbImg");
-  lbImg.src = `img/${img}.jpg`;
+  lbImg.src = `${img}.jpg`;
   const th = document.getElementById("lbThumbs");
   const fotos = alt2 ? [img, alt2] : [];
-  th.innerHTML = fotos.map((f,i)=>`<button aria-label="Foto ${i+1}" aria-pressed="${i===0}" data-f="${f}"><img src="img/${f}.jpg" alt=""></button>`).join("");
-  th.onclick = ev => { const b = ev.target.closest("button"); if(!b) return; lbImg.src = `img/${b.dataset.f}.jpg`; th.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); };
+  th.innerHTML = fotos.map((f,i)=>`<button aria-label="Foto ${i+1}" aria-pressed="${i===0}" data-f="${f}"><img src="${f}.jpg" alt=""></button>`).join("");
+  th.onclick = ev => { const b = ev.target.closest("button"); if(!b) return; lbImg.src = `${b.dataset.f}.jpg`; th.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); };
   document.getElementById("lbImg").alt = name;
   document.getElementById("lbCat").textContent = CAT_NAME[cat];
   document.getElementById("lbTitle").textContent = name;
